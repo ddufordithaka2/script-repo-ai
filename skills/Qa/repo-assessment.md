@@ -73,7 +73,34 @@ Identify:
 
 Use source code and configuration as evidence.
 
-### 4. AWS and cloud services
+### 4. Complete endpoint inventory
+
+Enumerate every externally reachable endpoint from:
+
+- Controller and handler annotations
+- Router and route definitions
+- OpenAPI or Swagger specifications
+- API gateway and ingress configuration
+- Health, metrics, administration, webhook, and internal API definitions
+
+For every endpoint, record:
+
+| Method | Path | Controller/handler | Request | Response | Authentication | Existing tests | Evidence |
+|---|---|---|---|---|---|---|---|
+| POST | `/v1/example` | `ExampleController.create` | `ExampleRequest` | `ExampleResponse` | Unknown | `ExampleControllerTest` | `ExampleController.java:42` |
+
+Requirements:
+
+- Include class-level and method-level paths when calculating the complete route.
+- Expand endpoints that support multiple methods or paths into separate rows.
+- Include endpoints inherited from frameworks or shared base classes when repository evidence exposes them.
+- Mark dynamic, generated, conditional, or externally configured routes as `Unknown` when their final path cannot be resolved.
+- Distinguish externally reachable, internal-only, health, metrics, and administrative endpoints.
+- Record whether authentication and authorization are implemented in the repository, inherited from platform configuration, absent, or unknown.
+- Reconcile source-discovered endpoints against OpenAPI/Swagger and gateway/ingress definitions.
+- Report endpoints present in source but missing from API documentation, and documented endpoints with no source handler.
+
+### 5. AWS and cloud services
 
 Search dependencies, imports, configuration, IaC, and deployment files for:
 
@@ -100,7 +127,7 @@ For every detected service, record:
 
 Distinguish confirmed usage from an installed but unused dependency.
 
-### 5. Existing test inventory
+### 6. Existing test inventory
 
 Identify:
 
@@ -126,7 +153,7 @@ Record:
 
 Never claim tests pass unless they were executed successfully.
 
-### 6. CI/CD and environments
+### 7. CI/CD and environments
 
 Inspect:
 
@@ -147,7 +174,7 @@ Document:
 - Manual approvals
 - Tests that do not block deployment
 
-### 7. QA risks and gaps
+### 8. QA risks and gaps
 
 Highlight:
 
@@ -192,6 +219,17 @@ Create or update `.agents/qa-project-context.md`:
 | Language | ... | ... | ... |
 | Framework | ... | ... | ... |
 
+## Endpoint inventory
+
+| Method | Path | Exposure | Controller/handler | Request | Response | Authentication | Existing tests | Evidence |
+|---|---|---|---|---|---|---|---|---|
+
+### Endpoint discrepancies
+
+- Source endpoint missing from OpenAPI: ...
+- OpenAPI endpoint missing from source: ...
+- Dynamic or unresolved endpoint: ...
+
 ## Cloud and infrastructure
 
 | Service | Purpose | Evidence | QA implications |
@@ -235,11 +273,16 @@ Before completing:
 4. Confirm test commands come from repository configuration.
 5. Run the smallest applicable test command when tooling is available.
 6. Ensure the output file is tracked or clearly report that it remains untracked.
+7. Confirm every controller, router, and route definition appears in the endpoint inventory.
+8. Reconcile source endpoints against OpenAPI/Swagger and gateway/ingress definitions.
+9. Report source/documentation discrepancies and unresolved dynamic routes.
 
 ## Done when
 
 - Application identity and purpose are documented.
 - Languages, frameworks, and versions are documented with evidence.
+- Every discovered endpoint is inventoried with method, complete path, handler, authentication status, tests, and evidence.
+- Source, OpenAPI/Swagger, and gateway/ingress endpoint definitions are reconciled, with discrepancies documented.
 - Cloud services and external dependencies are mapped.
 - Existing tests and CI execution are inventoried.
 - QA gaps are prioritized with actionable recommendations.
