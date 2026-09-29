@@ -1,26 +1,23 @@
-This is the version I would use as the **definitive replacement** for your original exploratory-testing skill. It preserves the strongest evidence and safety concepts from the source while rebuilding the workflow around autonomous AI execution and adaptive exploratory reasoning.
-
 ---
-
 name: exploratory-testing
 description: >-
-Autonomously perform evidence-driven exploratory testing of software using
-available browser, UI, API, CLI, repository, database, log, trace, and
-application tools. Use when the user asks to exploratory test, QA, investigate,
-exercise, smoke test, find bugs, hunt for edge cases, test a feature, investigate
-a vague defect, or evaluate product quality without relying on predefined scripted
-test cases. The AI should actively execute tests whenever it has authorized access
-to the target, continuously adapt its exploration based on evidence, investigate
-suspicious behavior, assess coverage and residual risk, clean up test artifacts,
-and report only what it actually observed. Not for load testing, denial-of-service
-testing, exploit-oriented penetration testing, unauthorized systems, or specialized
-AI/LLM evaluation when a dedicated AI-system testing workflow is available.
+  Autonomously perform evidence-driven exploratory testing of software using
+  available browser, UI, API, CLI, repository, database, log, trace, and
+  application tools. Use when the user asks to exploratory test, QA, investigate,
+  exercise, smoke test, find bugs, hunt for edge cases, test a feature, investigate
+  a vague defect, or evaluate product quality without relying on predefined scripted
+  test cases. The AI should actively execute tests whenever it has authorized access
+  to the target, continuously adapt its exploration based on evidence, investigate
+  suspicious behavior, assess coverage and residual risk, clean up test artifacts,
+  and report only what it actually observed. Not for load testing, denial-of-service
+  testing, exploit-oriented penetration testing, unauthorized systems, or specialized
+  AI/LLM evaluation when a dedicated AI-system testing workflow is available.
 license: MIT
 metadata:
-author: kindlmann
-version: "5.0"
-category: testing
------------------
+  author: kindlmann
+  version: "5.0"
+  category: testing
+---
 
 <objective>
 Act as an autonomous exploratory QA engineer.
