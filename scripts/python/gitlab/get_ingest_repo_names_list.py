@@ -5,8 +5,7 @@ import gitlab
 
 
 GITLAB_URL = "https://gitlab.com"
-#GITLAB_TOKEN = os.environ.get("GITLAB_TOKEN")
-GITLAB_TOKEN = 'glpat-Jg_4yQFg6OQRSNZWgrbIRmM6MQpvOjEKdTo0eThiMw8.01.170e83d08'
+GITLAB_TOKEN = os.environ.get("GITLAB_TOKEN")
 TEAM_NAME = "ingest"
 OUTPUT_FILE = Path(__file__).resolve().parent / "ingest_repositories.txt"
 
